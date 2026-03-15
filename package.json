@@ -1,0 +1,9 @@
+{
+  "name": "free-state-storage",
+  "version": "1.0.0",
+  "description": "Free State Storage - Affordable self storage in Lawrence, Kansas",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
