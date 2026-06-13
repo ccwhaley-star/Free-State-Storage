@@ -8,16 +8,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Self Storage Units in Lawrence, KS | Free State Storage</title>
   <meta name="description" content="Affordable self storage units in Lawrence, Kansas. Month-to-month rentals, 24/7 security, online booking. 10% student discount. Reserve your unit today!">
-  <link rel="canonical" href="https://www.freestatestorageusa.com/">
+  <link rel="canonical" href="https://www.freestatestorage.com/">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Free State Storage">
-  <link rel="alternate" hreflang="en-us" href="https://www.freestatestorageusa.com/">
+  <link rel="alternate" hreflang="en-us" href="https://www.freestatestorage.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Self Storage Units in Lawrence, KS | Free State Storage">
   <meta property="og:description" content="Affordable self storage units in Lawrence, Kansas. Month-to-month rentals, 24/7 security, online booking. 10% student discount.">
-  <meta property="og:url" content="https://www.freestatestorageusa.com/">
-  <meta property="og:image" content="https://www.freestatestorageusa.com/img/hero.webp">
+  <meta property="og:url" content="https://www.freestatestorage.com/">
+  <meta property="og:image" content="https://www.freestatestorage.com/img/hero.webp">
   <meta property="og:site_name" content="Free State Storage">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
@@ -25,17 +25,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Self Storage Units in Lawrence, KS | Free State Storage">
   <meta name="twitter:description" content="Affordable self storage units in Lawrence, Kansas. Month-to-month rentals, 24/7 security, online booking. 10% student discount.">
-  <meta name="twitter:image" content="https://www.freestatestorageusa.com/img/hero.webp">
+  <meta name="twitter:image" content="https://www.freestatestorage.com/img/hero.webp">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo.svg">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.min.css">
+  <link rel="stylesheet" href="css/homepage.css">
   <link rel="preload" as="image" href="img/lawrence-hero.webp" type="image/webp">
   <meta name="geo.region" content="US-KS">
   <meta name="geo.placename" content="Lawrence">
   <meta name="geo.position" content="38.97;-95.24">
   <meta name="ICBM" content="38.97, -95.24">
+
+  <!-- Cubby storefront components (TODO: replace data-api-key with real sandbox/prod key) -->
+  <script defer src="https://cdn.cubbystorage.com/components/latest" data-api-key="REPLACE_ME_CUBBY_SANDBOX_KEY"></script>
+  <script defer src="js/cubby.js"></script>
 </head>
 <body>
 
@@ -55,34 +62,68 @@
       </button>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
-        <a href="#location">Location</a>
-        <a href="size-guide.html">Size Guide</a>
-        <a href="tenant-protection.html">Tenant Protection</a>
-        <a href="faq.html">FAQ</a>
+        <a href="index.html#location">Location</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+            Resources
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="size-guide.html">Size Guide</a>
+            <a href="tenant-protection.html">Tenant Protection</a>
+            <a href="security.html">Security</a>
+            <a href="student-storage.html">Student Storage</a>
+            <a href="rv-boat-storage.html">RV &amp; Boat Storage</a>
+            <a href="faq.html">FAQ</a>
+            <a href="blog.html">Blog</a>
+          </div>
+        </div>
+        <a href="#browse" class="nav-reserve" data-cubby-reserve data-cubby-source="nav">
+          Reserve
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Trusted in Lawrence, locally owned
+  <!-- Hero (Cubby-integrated redesign) -->
+  <section class="hp-hero">
+    <div class="hp-hero-inner">
+      <div class="hp-hero-text">
+        <span class="hp-hero-eyebrow">A Lawrence family, since 2026</span>
+        <h1>Storage <span class="hp-accent">without surprises.</span></h1>
+        <p class="hp-hero-sub">Reserve a unit in 90 seconds. Drive in the same day. Free lock, no hidden fees, month-to-month &mdash; built for the way people actually rent storage.</p>
+        <!-- Live availability badge — Cubby will swap text via [data-cubby-availability-status] when API is wired -->
+        <div class="hp-hero-chip" aria-live="polite">
+          <span data-cubby-availability-status>Real-time availability</span>
         </div>
-        <h1>Secure <span>Self Storage</span> &amp; RV Parking in Lawrence, KS</h1>
-        <p class="hero-subtitle">Clean, affordable storage units, RV and automobile parking in a fenced and gated facility. 24/7 security monitoring, drive-up access, month-to-month leases, and no hidden fees.</p>
-        <p class="hero-free-lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Free lock included with unit</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=2400+Franklin+Rd,+Lawrence,+KS+66046" target="_blank" rel="noopener" class="hero-address">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          2400 Franklin Rd, Lawrence, KS 66046
-        </a>
-        <div class="hero-buttons">
-          <a href="#" class="btn btn-primary">Rent a Unit Today</a>
-          <a href="#" class="btn btn-outline">Pay / Login</a>
+        <div class="hp-hero-actions">
+          <a href="#browse" class="hp-btn hp-btn-primary" data-cubby-reserve data-cubby-source="hero">
+            Reserve a unit
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="hp-btn hp-btn-ghost" data-cubby-portal data-cubby-source="hero">Pay / Login</a>
+        </div>
+        <div class="hp-hero-meta">
+          <span class="hp-hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Free lock included
+          </span>
+          <span class="hp-hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            24/7 keypad access
+          </span>
+          <span class="hp-hero-meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            2400 Franklin Rd
+          </span>
+        </div>
+      </div>
+      <div class="hp-hero-visual">
+        <div class="hp-hero-visual-img">
+          <img src="img/hero.webp" alt="Free State Storage facility in Lawrence, Kansas" fetchpriority="high" loading="eager" decoding="async" width="1280" height="1024">
         </div>
       </div>
     </div>
@@ -91,121 +132,123 @@
   <!-- Student Discount Banner -->
   <div class="student-banner">
     <div class="container student-banner-inner">
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-5 10 5-10 5z" fill="#C8102E"/><path d="M22 10v6"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-5 10 5-10 5z" fill="#C8102E"/><path d="M22 10v6"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
       <strong>10% Student Discount</strong>
       <p>Show your valid student ID and save 10% on any storage unit.</p>
     </div>
   </div>
 
-  <!-- Why Choose Us -->
-  <section class="section section-light" id="features">
-    <div class="container">
-      <div class="section-header animate-in">
-        <span class="section-label">Why Choose Us</span>
-        <h2>Storage Made Simple</h2>
-        <p>We make it easy to find, rent, and manage your storage unit.</p>
+  <!-- ════════════════════════════════════════════════════════════
+       BROWSE & RESERVE — Cubby storefront slot
+       The card grid component renders inside #cubby-storefront.
+       Paste the embed snippet between the BEGIN/END markers.
+       ════════════════════════════════════════════════════════════ -->
+  <section class="hp-browse" id="browse">
+    <div class="hp-browse-head">
+      <div>
+        <div class="hp-browse-eyebrow">Available Now</div>
+        <h2 class="hp-browse-title">Pick a unit. <span class="hp-accent">Reserve in ninety seconds.</span></h2>
       </div>
-      <div class="features-grid">
-        <div class="feature-card animate-in">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-          </div>
-          <h3>No Hidden Fees</h3>
-          <p>Transparent pricing with our price match guarantee. Find a cheaper unit nearby and we'll match it.</p>
+      <p class="hp-browse-aside">
+        Real availability, live pricing.<br>
+        <strong>Reserve</strong> holds it for you. <strong>Rent</strong> signs the lease and gives you the gate code today.
+      </p>
+    </div>
+
+    <div class="hp-cubby-slot" id="cubby-storefront" data-cubby-storefront aria-label="Available storage units">
+      <!-- ┌─────────────────────────────────────────────────────────┐ -->
+      <!-- │ BEGIN CUBBY STOREFRONT EMBED                            │ -->
+      <!-- │   Paste Cubby's storefront component markup here.       │ -->
+      <!-- │   It will render a card grid of live units with their   │ -->
+      <!-- │   own Reserve / Rent buttons (themed via homepage.css   │ -->
+      <!-- │   once selectors are confirmed in dev tools).           │ -->
+      <!-- └─────────────────────────────────────────────────────────┘ -->
+      <!-- END CUBBY STOREFRONT EMBED -->
+    </div>
+  </section>
+
+  <!-- Condensed trust strip — 4 inline items, no vertical card stack -->
+  <section class="hp-trust" id="features">
+    <div class="hp-trust-inner">
+      <div class="hp-trust-item">
+        <div class="hp-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
         </div>
-        <div class="feature-card animate-in">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Advanced Security</h3>
-          <p>State-of-the-art monitoring with 24/7 surveillance to keep your belongings safe and secure.</p>
+        <div class="hp-trust-body">
+          <h3>No hidden fees</h3>
+          <p>Transparent pricing with a local price-match guarantee.</p>
         </div>
-        <div class="feature-card animate-in">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Book &amp; Pay Online</h3>
-          <p>Sign up online or over the phone and access your new unit immediately. No paperwork hassle.</p>
+      </div>
+      <div class="hp-trust-item">
+        <div class="hp-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <div class="feature-card animate-in">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-          </div>
-          <h3>Great Customer Service</h3>
-          <p>We're local and always available by phone or text, even on nights and weekends.</p>
+        <div class="hp-trust-body">
+          <h3>24/7 security</h3>
+          <p>Fenced, gated, keypad access. Cameras on every drive.</p>
+        </div>
+      </div>
+      <div class="hp-trust-item">
+        <div class="hp-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="hp-trust-body">
+          <h3>Reserve online</h3>
+          <p>Pick a unit, sign the lease, drive in the same day.</p>
+        </div>
+      </div>
+      <div class="hp-trust-item">
+        <div class="hp-trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="hp-trust-body">
+          <h3>Local, human support</h3>
+          <p>A Lawrence family on the phone, not a call center.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section class="section" id="reviews">
-    <div class="container">
-      <div class="section-header animate-in">
-        <span class="section-label">Testimonials</span>
-        <h2>What Our Customers Say</h2>
-        <p>Don't just take our word for it.</p>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card animate-in">
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <blockquote>"Clean, well-maintained facility with great prices. The online booking was super easy and we had access to our unit right away."</blockquote>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">SR</div>
-            <div>
-              <strong>Sarah R.</strong>
-              <span>Lawrence, KS</span>
-            </div>
+  <!-- Brand story — the "why Free State" differentiator -->
+  <section class="hp-story">
+    <div class="hp-story-inner">
+      <span class="hp-story-eyebrow">Our Name</span>
+      <h2>Named for the town. <span class="hp-accent">Built for the way Lawrence lives.</span></h2>
+      <p>Lawrence was founded in 1854 by Free-State settlers who rebuilt the town in limestone every time it was burned. We took the name because we're a Lawrence family running a Lawrence storage facility — not a regional brand passing through.</p>
+      <a href="our-name.html" class="hp-story-link">
+        Read the story
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="hp-reviews" id="reviews">
+    <div class="hp-reviews-inner">
+      <div class="hp-reviews-eyebrow">What customers are saying</div>
+      <h2>Lawrence is <span class="hp-accent">talking.</span></h2>
+      <a href="https://www.google.com/maps/search/?api=1&query=Free+State+Storage+Lawrence+KS" target="_blank" rel="noopener" class="hp-reviews-card">
+        <svg class="google" aria-label="Google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <div class="hp-reviews-score">
+          <div class="hp-reviews-score-line">
+            <strong>5.0</strong>
+            <span class="hp-reviews-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           </div>
+          <span class="hp-reviews-link">Read our reviews on Google &rarr;</span>
         </div>
-        <div class="testimonial-card animate-in">
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <blockquote>"Best storage option in Lawrence. No hidden fees, friendly staff, and the student discount is a nice bonus. Highly recommend!"</blockquote>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">JM</div>
-            <div>
-              <strong>James M.</strong>
-              <span>Lawrence, KS</span>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card animate-in">
-          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <blockquote>"Responsive owners who genuinely care about their customers. The facility is secure and I feel confident storing my belongings here."</blockquote>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">KL</div>
-            <div>
-              <strong>Karen L.</strong>
-              <span>Lawrence, KS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="reviews-footer">
-        <a href="https://www.google.com/maps/search/?api=1&query=Free+State+Storage+Lawrence+KS" target="_blank" rel="noopener" class="google-rating">
-          <svg class="google-icon" aria-label="Google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-          <div class="google-rating-info">
-            <div class="google-rating-score">
-              <strong>5.0</strong>
-              <div class="google-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            </div>
-            <span class="google-rating-text">Based on Google Reviews</span>
-          </div>
-        </a>
-      </div>
+      </a>
     </div>
   </section>
 
   <!-- Location -->
-  <section class="section section-light" id="location">
-    <div class="container">
-      <div class="section-header animate-in">
-        <span class="section-label">Find Us</span>
-        <h2>Our Location</h2>
-        <p>Conveniently located in Lawrence, Kansas.</p>
+  <section class="hp-location" id="location">
+    <div class="hp-location-inner">
+      <div class="hp-location-head">
+        <div class="hp-location-eyebrow">Visit</div>
+        <h2>Built where <span class="hp-accent">Lawrence lives.</span></h2>
       </div>
-      <div class="location-grid animate-in">
-        <div class="map-wrapper">
+      <div class="hp-location-grid">
+        <div class="hp-location-map">
           <iframe
             src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=2400+Franklin+Rd,+Lawrence,+KS+66046&zoom=15"
             allowfullscreen=""
@@ -214,44 +257,44 @@
             title="Free State Storage location map">
           </iframe>
         </div>
-        <div class="location-info">
-          <div class="location-detail">
-            <div class="location-detail-icon">
-              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="hp-location-details">
+          <div class="hp-location-detail">
+            <div class="hp-location-detail-icon">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <div>
               <h3>Address</h3>
               <p>2400 Franklin Rd<br>Lawrence, KS 66046</p>
             </div>
           </div>
-          <div class="location-detail">
-            <div class="location-detail-icon">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <div class="hp-location-detail">
+            <div class="hp-location-detail-icon">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             </div>
             <div>
               <h3>Phone</h3>
               <p><a href="tel:+17855766234">(785) 576-6234</a></p>
             </div>
           </div>
-          <div class="location-detail">
-            <div class="location-detail-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div class="hp-location-detail">
+            <div class="hp-location-detail-icon">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             </div>
             <div>
               <h3>Email</h3>
-              <p><a href="mailto:info@freestatestorageusa.com">info@freestatestorageusa.com</a></p>
+              <p><a href="mailto:info@freestatestorage.com">info@freestatestorage.com</a></p>
             </div>
           </div>
-          <div class="location-detail">
-            <div class="location-detail-icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div class="hp-location-detail">
+            <div class="hp-location-detail-icon">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
             <div>
-              <h3>Business Hours</h3>
-              <div class="hours-grid">
-                <div class="hours-row"><span>Monday - Friday</span><span>9:00 AM - 6:00 PM</span></div>
-                <div class="hours-row"><span>Saturday</span><span>9:00 AM - 6:00 PM</span></div>
-                <div class="hours-row"><span>Sunday</span><span>12:00 PM - 4:00 PM</span></div>
+              <h3>Hours</h3>
+              <div class="hp-hours">
+                <div class="hp-hours-row"><span>Mon &ndash; Fri</span><span>9 AM &ndash; 6 PM</span></div>
+                <div class="hp-hours-row"><span>Saturday</span><span>9 AM &ndash; 6 PM</span></div>
+                <div class="hp-hours-row"><span>Sunday</span><span>12 PM &ndash; 4 PM</span></div>
               </div>
             </div>
           </div>
@@ -260,14 +303,20 @@
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="container">
-      <h2>Ready to Reserve Your Unit?</h2>
-      <p>Book online in minutes. No hidden fees, no long-term commitment.</p>
-      <div class="cta-buttons">
-        <a href="#" class="btn btn-dark">Rent Now</a>
-        <a href="tel:+17855766234" class="btn btn-outline">Call Us</a>
+  <!-- Final CTA — tenant-focused (Reserve already lives above in Browse) -->
+  <section class="hp-final">
+    <div class="hp-final-inner">
+      <h2>Already renting with us?</h2>
+      <p>Pay your bill, check your gate code, or update your account &mdash; all from your phone. Need a human? Call the office and a Lawrence neighbor will pick up.</p>
+      <div class="hp-final-actions">
+        <a href="#" class="hp-btn hp-btn-primary" data-cubby-portal data-cubby-source="final-cta">
+          Pay my bill / Login
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="tel:+17855766234" class="hp-btn hp-btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          (785) 576-6234
+        </a>
       </div>
     </div>
   </section>
@@ -296,16 +345,21 @@
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="#location">Location</a></li>
+            <li><a href="security.html">Security</a></li>
+            <li><a href="rv-boat-storage.html">RV &amp; Boat Storage</a></li>
+            <li><a href="student-storage.html">Student Storage</a></li>
             <li><a href="size-guide.html">Size Guide</a></li>
             <li><a href="tenant-protection.html">Tenant Protection</a></li>
             <li><a href="faq.html">FAQ</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="our-name.html">Our Name</a></li>
           </ul>
         </nav>
         <div>
           <h4>Contact</h4>
           <ul>
             <li><a href="tel:+17855766234">(785) 576-6234</a></li>
-            <li><a href="mailto:info@freestatestorageusa.com">info@freestatestorageusa.com</a></li>
+            <li><a href="mailto:info@freestatestorage.com">info@freestatestorage.com</a></li>
             <li>2400 Franklin Rd</li>
             <li>Lawrence, KS 66046</li>
           </ul>
@@ -325,18 +379,28 @@
       </div>
     </div>
   </footer>
+<div style="text-align:right;padding:12px 24px;background:var(--bg, #0c0b09)">
+    <a href="https://flintdigital.ai" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;opacity:.85;transition:opacity .3s" title="Built by Flint Digital">
+      <span style="font-family:'Courier New',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.25);text-transform:uppercase">Powered by Flint Digital</span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:4px">
+        <span style="font-family:'Courier New',monospace;font-size:12px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:1px">F<span style="color:rgba(196,122,74,.6)">.</span></span>
+      </span>
+    </a>
+  </div>
 
+  <!-- Cubby reservation/portal mount point -->
+  <div id="cubby-mount" aria-live="polite"></div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.min.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SelfStorage",
+    "@type": "LocalBusiness",
     "name": "Free State Storage",
     "description": "Affordable self storage units in Lawrence, Kansas. Month-to-month rentals, 24/7 security, online booking.",
-    "url": "https://www.freestatestorageusa.com/",
+    "url": "https://www.freestatestorage.com/",
     "telephone": "+1-785-576-6234",
-    "email": "info@freestatestorageusa.com",
+    "email": "info@freestatestorage.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "2400 Franklin Rd",
@@ -371,7 +435,58 @@
       }
     ],
     "priceRange": "$$",
-    "image": "https://www.freestatestorageusa.com/img/hero.webp"
+    "image": "https://www.freestatestorage.com/img/hero.webp",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.freestatestorage.com/img/logo.svg"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "5",
+      "bestRating": "5"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Lawrence",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Kansas"
+      }
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Storage Units",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "5x10 Storage Unit"
+          },
+          "price": "45.00",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "10x10 Storage Unit"
+          },
+          "price": "75.00",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "10x20 Storage Unit"
+          },
+          "price": "125.00",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
   }
   </script>
 
